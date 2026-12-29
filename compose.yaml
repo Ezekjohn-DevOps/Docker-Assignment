@@ -1,0 +1,34 @@
+name: love-calculator
+
+services:
+  web:
+    build: .
+    image: ezekjohndevops/love-calculator:v1
+    ports:
+      - "8000:5000"
+    environment:
+      REDIS_HOST: redis
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - love-net
+
+  redis:
+    image: redis:7
+    command: redis-server --appendonly yes
+    volumes:
+      - love-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - love-net
+
+volumes:
+  love-data:
+
+networks:
+  love-net:
