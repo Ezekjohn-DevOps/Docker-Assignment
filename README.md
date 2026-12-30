@@ -44,7 +44,7 @@ name to an IP address. Redis publishes no port to the host.
 ![Compose](screenshots/docker-compose.png)
 ![Volumes](screenshots/docker-volumes.png)
 ### Network 1.
-![Network 1](screenshots/docker-network.png)
+![Network 1](screenshots/docker-network-1.png)
 ### Network 2.
 ![Network 2](screenshots/docker-network-2.png)
 ![Docker Hub](screenshots/dockerhub-repository.png)
